@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Really Sorry</title>
+  <style>
+    :root {
+      --cream: #fff7f3;
+      --cream-warm: #fceee8;
+      --blush: #f9d8e0;
+      --blush-soft: #fdebf0;
+      --rose: #e39bb0;
+      --rose-accent: #c9627e;
+      --rose-deep: #a5435e;
+      --berry-text: #442632;
+      --berry-soft: #684251;
+      --berry-muted: #7d5866;
+      --glass-bg: rgba(255, 251, 249, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-shadow:
+        0 20px 55px rgba(153, 82, 104, 0.14),
+        0 4px 18px rgba(153, 82, 104, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --font-serif: "Georgia", "Palatino Linotype", "Book Antiqua", Palatino, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: var(--font-sans);
+      color: var(--berry-text);
+      background:
+        radial-gradient(ellipse 80% 70% at 15% 15%, rgba(252, 214, 224, 0.88) 0%, transparent 60%),
+        radial-gradient(ellipse 75% 65% at 88% 20%, rgba(253, 232, 216, 0.92) 0%, transparent 58%),
+        radial-gradient(ellipse 85% 75% at 50% 92%, rgba(244, 198, 211, 0.72) 0%, transparent 65%),
+        linear-gradient(160deg, var(--cream) 0%, var(--blush-soft) 50%, var(--cream-warm) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Soft ambient pastel glows drifting behind the glass card */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(64px);
+      opacity: 0.48;
+      will-change: transform;
+    }
+
+    .glow-orb--one {
+      width: min(46vw, 440px);
+      height: min(46vw, 440px);
+      top: -10%;
+      left: -6%;
+      background: #f6b8c9;
+      animation: driftOne 16s ease-in-out infinite alternate;
+    }
+
+    .glow-orb--two {
+      width: min(50vw, 480px);
+      height: min(50vw, 480px);
+      bottom: -14%;
+      right: -8%;
+      background: #f8d4c1;
+      animation: driftTwo 19s ease-in-out infinite alternate;
+    }
+
+    .glow-orb--three {
+      width: min(36vw, 340px);
+      height: min(36vw, 340px);
+      top: 42%;
+      left: 55%;
+      background: #d9edd9;
+      opacity: 0.34;
+      animation: driftThree 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftOne {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(32px, 26px) scale(1.06); }
+    }
+
+    @keyframes driftTwo {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-28px, -22px) scale(1.08); }
+    }
+
+    @keyframes driftThree {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-36px, 20px) scale(0.95); }
+    }
+
+    /* Fullscreen canvas for rising hearts, sparkles, petals & shower of love */
+    #hearts-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Cute flying pastel parrots gliding gently in the background */
+    .sky-parrots {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .flying-parrot {
+      position: absolute;
+      width: clamp(54px, 7vw, 76px);
+      height: auto;
+      opacity: 0.85;
+      filter: drop-shadow(0 6px 10px rgba(153, 82, 104, 0.14));
+      will-change: transform;
+    }
+
+    .flying-parrot--one {
+      top: 14%;
+      left: -100px;
+      animation: flyRight 24s linear infinite;
+    }
+
+    .flying-parrot--two {
+      bottom: 18%;
+      right: -100px;
+      animation: flyLeft 29s linear infinite 6s;
+    }
+
+    .flying-parrot .fp-wing {
+      transform-origin: 34px 28px;
+      animation: flapWing 0.65s ease-in-out infinite alternate;
+    }
+
+    .flying-parrot--two .fp-inner {
+      transform: scaleX(-1);
+    }
+
+    @keyframes flyRight {
+      0%   { transform: translateX(0) translateY(0) rotate(-3deg); }
+      25%  { transform: translateX(calc(25vw + 40px)) translateY(-18px) rotate(2deg); }
+      50%  { transform: translateX(calc(50vw + 70px)) translateY(10px) rotate(-4deg); }
+      75%  { transform: translateX(calc(75vw + 100px)) translateY(-14px) rotate(2deg); }
+      100% { transform: translateX(calc(100vw + 210px)) translateY(4px) rotate(-2deg); }
+    }
+
+    @keyframes flyLeft {
+      0%   { transform: translateX(0) translateY(0) rotate(3deg); }
+      25%  { transform: translateX(calc(-25vw - 40px)) translateY(16px) rotate(-2deg); }
+      50%  { transform: translateX(calc(-50vw - 70px)) translateY(-12px) rotate(3deg); }
+      75%  { transform: translateX(calc(-75vw - 100px)) translateY(14px) rotate(-2deg); }
+      100% { transform: translateX(calc(-100vw - 210px)) translateY(-4px) rotate(2deg); }
+    }
+
+    @keyframes flapWing {
+      0%   { transform: rotate(-16deg) scaleY(1); }
+      100% { transform: rotate(22deg) scaleY(0.72); }
+    }
+
+    /* Main centered stage */
+    .stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(5.2rem, 11vw, 6.2rem) clamp(1rem, 4vw, 2rem) clamp(2rem, 5vw, 3.25rem);
+    }
+
+    /* Shared glassmorphism card shell */
+    .card {
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: clamp(26px, 4vw, 36px);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: visible;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.94),
+        rgba(241, 189, 204, 0.45),
+        rgba(255, 255, 255, 0.78)
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Cute Perched Parrot Duo on top of the cards */
+    .parrot-perch {
+      position: absolute;
+      top: -72px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.15rem;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .parrot-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      position: relative;
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: center bottom;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 8px 14px rgba(130, 68, 86, 0.18));
+    }
+
+    .parrot-btn:focus-visible {
+      outline: 2.5px solid rgba(165, 67, 94, 0.5);
+      outline-offset: 4px;
+      border-radius: 50%;
+    }
+
+    .parrot-btn--left {
+      animation: parrotBobLeft 3.6s ease-in-out infinite;
+    }
+
+    .parrot-btn--right {
+      animation: parrotBobRight 4s ease-in-out infinite 0.5s;
+    }
+
+    .parrot-btn:hover {
+      transform: translateY(-4px) scale(1.06);
+    }
+
+    .parrot-btn.is-hopping {
+      animation: parrotHop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    .parrot-sprite {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .parrot-btn--right .parrot-sprite {
+      transform: scaleX(-1);
+    }
+
+    .parrot-wing {
+      transform-origin: 48px 56px;
+      transition: transform 0.25s ease;
+    }
+
+    .parrot-btn:hover .parrot-wing,
+    .parrot-btn.is-hopping .parrot-wing {
+      animation: cuteWingFlutter 0.28s ease-in-out 2 alternate;
+    }
+
+    .parrot-eye {
+      transform-origin: 67px 41px;
+      animation: parrotBlink 5.2s ease-in-out infinite;
+    }
+
+    .parrot-btn--right .parrot-eye {
+      animation-delay: 2.1s;
+    }
+
+    @keyframes parrotBobLeft {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(3deg) translateY(-3px); }
+    }
+
+    @keyframes parrotBobRight {
+      0%, 100% { transform: rotate(2deg) translateY(0); }
+      50% { transform: rotate(-3deg) translateY(-3px); }
+    }
+
+    @keyframes parrotHop {
+      0% { transform: translateY(0) scale(1, 1); }
+      25% { transform: translateY(2px) scale(1.06, 0.92); }
+      55% { transform: translateY(-16px) scale(0.96, 1.08) rotate(-5deg); }
+      80% { transform: translateY(1px) scale(1.04, 0.96); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    @keyframes cuteWingFlutter {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-18deg) translateY(-2px); }
+    }
+
+    @keyframes parrotBlink {
+      0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+      48%, 98% { transform: scaleY(0.12); }
+    }
+
+    /* Tiny floating heart between the two lovebirds */
+    .between-heart {
+      width: 22px;
+      height: 22px;
+      color: #df6989;
+      margin-bottom: 42px;
+      margin-left: -10px;
+      margin-right: -10px;
+      filter: drop-shadow(0 3px 8px rgba(201, 98, 126, 0.35));
+      animation: loveFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes loveFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.18); }
+    }
+
+    /* Tiny speech bubble when user taps a parrot */
+    .parrot-bubble {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      left: 50%;
+      transform: translate(-50%, 6px) scale(0.85);
+      background: rgba(255, 252, 250, 0.96);
+      color: var(--berry-text);
+      border: 1px solid rgba(227, 155, 176, 0.5);
+      border-radius: 999px;
+      padding: 0.25rem 0.68rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(153, 82, 104, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .parrot-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 252, 250, 0.96);
+      border-right: 1px solid rgba(227, 155, 176, 0.5);
+      border-bottom: 1px solid rgba(227, 155, 176, 0.5);
+      transform: translate(-50%, -4px) rotate(45deg);
+    }
+
+    .parrot-btn.show-bubble .parrot-bubble {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      max-width: 500px;
+      padding: clamp(2.4rem, 6vw, 3.35rem) clamp(1.5rem, 5vw, 3rem) clamp(2.1rem, 5vw, 3rem);
+      text-align: center;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cardArrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-card.is-leaving {
+      opacity: 0;
+      transform: translateY(-18px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .hero-card[hidden],
+    .letter-card[hidden] {
+      display: none;
+    }
+
+    @keyframes cardArrive {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Pulsing heart emblem */
+    .heart-badge {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin: 0.4rem auto 1.35rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff6f8 0%, #fad6e0 100%);
+      box-shadow:
+        0 10px 26px rgba(201, 98, 126, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .heart-badge::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(201, 98, 126, 0.32);
+      animation: haloPulse 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .heart-icon {
+      width: 38px;
+      height: 38px;
+      color: var(--rose-accent);
+      filter: drop-shadow(0 4px 8px rgba(181, 77, 106, 0.26));
+      animation: heartBeat 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.15); }
+      28% { transform: scale(1.02); }
+      42% { transform: scale(1.11); }
+      60% { transform: scale(1); }
+    }
+
+    @keyframes haloPulse {
+      0% { transform: scale(0.95); opacity: 0.65; }
+      75%, 100% { transform: scale(1.36); opacity: 0; }
+    }
+
+    .hero-title {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--berry-text);
+    }
+
+    .hero-subtitle {
+      margin: 0 auto 1.9rem;
+      max-width: 34ch;
+      font-size: clamp(1rem, 2.6vw, 1.08rem);
+      color: var(--berry-soft);
+      line-height: 1.65;
+    }
+
+    .parrot-hint {
+      margin: 1.05rem 0 0;
+      font-size: 0.82rem;
+      color: var(--berry-muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* Soft glowing buttons */
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.92rem 2rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #fffaf8;
+      background: linear-gradient(135deg, #c9627e 0%, #ad4662 100%);
+      box-shadow:
+        0 10px 24px rgba(173, 70, 98, 0.3),
+        0 0 0 0 rgba(217, 130, 155, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s ease,
+                  filter 0.24s ease;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary {
+      animation: softGlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes softGlow {
+      0%, 100% {
+        box-shadow:
+          0 10px 24px rgba(173, 70, 98, 0.28),
+          0 0 0 0 rgba(227, 155, 176, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+      50% {
+        box-shadow:
+          0 12px 30px rgba(173, 70, 98, 0.36),
+          0 0 22px 6px rgba(236, 169, 189, 0.48),
+          inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      }
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.04);
+      box-shadow:
+        0 14px 30px rgba(173, 70, 98, 0.38),
+        0 0 26px 4px rgba(236, 169, 189, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(165, 67, 94, 0.45);
+      outline-offset: 4px;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .btn-soft {
+      background: linear-gradient(135deg, #fff5f8 0%, #fae0e8 100%);
+      color: var(--rose-deep);
+      border: 1.5px solid rgba(201, 98, 126, 0.35);
+      box-shadow:
+        0 6px 16px rgba(173, 70, 98, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      padding: 0.85rem 1.55rem;
+    }
+
+    .btn-soft:hover {
+      box-shadow:
+        0 10px 22px rgba(173, 70, 98, 0.22),
+        0 0 18px 2px rgba(236, 169, 189, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* Main Apology Card */
+    .letter-card {
+      max-width: 680px;
+      padding: clamp(2rem, 5vw, 3.15rem) clamp(1.25rem, 5vw, 3rem) clamp(1.75rem, 4.5vw, 2.9rem);
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-inner {
+      background: rgba(255, 253, 251, 0.78);
+      border: 1px solid rgba(227, 155, 176, 0.3);
+      border-radius: clamp(18px, 3vw, 24px);
+      padding: clamp(1.5rem, 4.5vw, 2.65rem) clamp(1.25rem, 4.5vw, 2.45rem);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      position: relative;
+    }
+
+    .letter-top-accent {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.35rem;
+      color: var(--rose-accent);
+    }
+
+    .accent-line {
+      height: 1px;
+      flex: 1;
+      max-width: 72px;
+      background: linear-gradient(90deg, transparent, rgba(201, 98, 126, 0.45), transparent);
+    }
+
+    .accent-heart {
+      width: 22px;
+      height: 22px;
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    .accent-sparkle {
+      width: 15px;
+      height: 15px;
+      color: #e69aae;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+
+    .accent-sparkle--delay {
+      animation-delay: 1.1s;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.55; }
+      50% { transform: scale(1.2) rotate(18deg); opacity: 1; }
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .letter-heading {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4.8vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--berry-text);
+    }
+
+    .letter-heading:focus {
+      outline: none;
+    }
+
+    .letter-heading:focus-visible {
+      outline: 2px solid rgba(165, 67, 94, 0.35);
+      outline-offset: 6px;
+      border-radius: 6px;
+    }
+
+    .letter-eyebrow {
+      margin: 0;
+      font-size: 0.94rem;
+      font-style: italic;
+      font-family: var(--font-serif);
+      color: var(--berry-muted);
+    }
+
+    .letter-body {
+      font-size: clamp(0.98rem, 2.4vw, 1.05rem);
+      line-height: 1.82;
+      color: var(--berry-text);
+    }
+
+    .letter-body p {
+      margin: 0 0 1.22rem;
+    }
+
+    .letter-body p:last-of-type {
+      margin-bottom: 1.55rem;
+    }
+
+    .letter-salutation {
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 2.8vw, 1.26rem);
+      font-weight: 600;
+      color: var(--berry-text);
+      margin-bottom: 1.05rem;
+    }
+
+    .letter-signoff {
+      margin: 1.35rem 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--berry-soft);
+      font-size: 1.05rem;
+    }
+
+    .letter-signoff strong {
+      display: block;
+      margin-top: 0.2rem;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--berry-text);
+    }
+
+    /* Mandatory highlighted softer italic closing note */
+    .closing-note {
+      margin: 1.85rem 0 0;
+      padding: 1.15rem 1.25rem;
+      border-radius: 16px;
+      background: linear-gradient(
+        135deg,
+        rgba(249, 216, 224, 0.52) 0%,
+        rgba(252, 234, 226, 0.58) 100%
+      );
+      border-left: 3.5px solid var(--rose-accent);
+      border-top: 1px solid rgba(255, 255, 255, 0.72);
+      border-right: 1px solid rgba(227, 155, 176, 0.25);
+      border-bottom: 1px solid rgba(227, 155, 176, 0.25);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.95rem, 2.3vw, 1.02rem);
+      line-height: 1.75;
+      color: #542d3b;
+      word-wrap: break-word;
+    }
+
+    /* Staggered soft reveal inside letter card */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-card.is-visible .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-card.is-visible .reveal-1 { transition-delay: 0.08s; }
+    .letter-card.is-visible .reveal-2 { transition-delay: 0.16s; }
+    .letter-card.is-visible .reveal-3 { transition-delay: 0.24s; }
+    .letter-card.is-visible .reveal-4 { transition-delay: 0.34s; }
+    .letter-card.is-visible .reveal-5 { transition-delay: 0.44s; }
+    .letter-card.is-visible .reveal-6 { transition-delay: 0.54s; }
+    .letter-card.is-visible .reveal-7 { transition-delay: 0.66s; }
+    .letter-card.is-visible .reveal-8 { transition-delay: 0.78s; }
+
+    /* Interactive reassurance footer */
+    .letter-footer {
+      margin-top: 1.95rem;
+      padding-top: 1.45rem;
+      border-top: 1px dashed rgba(201, 98, 126, 0.3);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .footer-caption {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--berry-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .btn-hug {
+      background: linear-gradient(135deg, #d16d88 0%, #b04a66 100%);
+      padding: 0.88rem 1.8rem;
+    }
+
+    /* Cozy little side parrot peeking beside the footer */
+    .footer-parrots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-top: 0.2rem;
+      font-size: 0.8rem;
+      color: var(--berry-muted);
+    }
+
+    .mini-parrot-badge {
+      width: 32px;
+      height: 32px;
+      display: inline-block;
+      animation: gentleWiggle 2.8s ease-in-out infinite;
+    }
+
+    .mini-parrot-badge--right {
+      transform: scaleX(-1);
+      animation: gentleWiggleFlip 3.2s ease-in-out infinite 0.4s;
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    @keyframes gentleWiggleFlip {
+      0%, 100% { transform: scaleX(-1) rotate(-4deg); }
+      50% { transform: scaleX(-1) rotate(5deg); }
+    }
+
+    /* Warm toast notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(1.25rem, 4vw, 2rem);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 999px;
+      background: rgba(68, 38, 50, 0.94);
+      color: #fff6f3;
+      border: 1px solid rgba(249, 216, 224, 0.38);
+      box-shadow: 0 14px 36px rgba(68, 38, 50, 0.28);
+      font-size: 0.96rem;
+      font-weight: 500;
+      white-space: nowrap;
+      max-width: calc(100vw - 2rem);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 18px) scale(0.96);
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .toast-heart {
+      width: 17px;
+      height: 17px;
+      color: #f6b3c5;
+      flex-shrink: 0;
+    }
+
+    /* Responsive polish for narrow phones */
+    @media (max-width: 480px) {
+      .stage {
+        padding-top: 5.1rem;
+      }
+
+      .parrot-perch {
+        top: -64px;
+      }
+
+      .parrot-btn {
+        width: 72px;
+        height: 72px;
+      }
+
+      .between-heart {
+        width: 19px;
+        height: 19px;
+        margin-bottom: 36px;
+      }
+
+      .hero-card {
+        border-radius: 26px;
+      }
+
+      .letter-card {
+        border-radius: 26px;
+        padding: 1.5rem 0.9rem 1.4rem;
+      }
+
+      .letter-inner {
+        border-radius: 18px;
+        padding: 1.35rem 1.1rem 1.5rem;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 265px;
+      }
+
+      .closing-note {
+        padding: 1rem 1.05rem;
+      }
+
+      .toast {
+        font-size: 0.92rem;
+        padding: 0.78rem 1.25rem;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .flying-parrot {
+        opacity: 0.65;
+      }
+    }
+
+    /* Accessibility: respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .glow-orb,
+      .heart-badge::after,
+      .heart-icon,
+      .btn-primary,
+      .accent-heart,
+      .accent-sparkle,
+      .hero-card,
+      .parrot-btn,
+      .parrot-eye,
+      .between-heart,
+      .flying-parrot,
+      .flying-parrot .fp-wing,
+      .mini-parrot-badge {
+        animation: none !important;
+      }
+
+      .reveal-item,
+      .hero-card,
+      .letter-card,
+      .toast,
+      .btn,
+      .parrot-bubble {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Soft ambient pastel light layer -->
+  <div class="ambient-glow" aria-hidden="true">
+    <div class="glow-orb glow-orb--one"></div>
+    <div class="glow-orb glow-orb--two"></div>
+    <div class="glow-orb glow-orb--three"></div>
+  </div>
+
+  <!-- Smooth animated canvas for rising hearts, sparkles, rose petals & shower of love -->
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <!-- Gentle flying pastel parrots gliding across the sky -->
+  <div class="sky-parrots" aria-hidden="true">
+    <div class="flying-parrot flying-parrot--one">
+      <div class="fp-inner">
+        <svg viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <!-- Little heart carried near beak -->
+          <path d="M68 18c-1.8-2.3-5.2-1.2-5 1.7.2 2.4 3.4 4.2 5 5.4 1.6-1.2 4.8-3 5-5.4.2-2.9-3.2-4-5-1.7z" fill="#E87A98"/>
+          <!-- Tail -->
+          <path d="M22 33L4 40l4-9-3-5 18 4z" fill="#A8D5BA"/>
+          <!-- Body -->
+          <ellipse cx="38" cy="30" rx="18" ry="12" fill="#B6DEC6"/>
+          <ellipse cx="42" cy="34" rx="11" ry="6.5" fill="#FFF8F2"/>
+          <!-- Rosy head -->
+          <circle cx="52" cy="24" r="9.5" fill="#F6B8C0"/>
+          <!-- Cheek -->
+          <circle cx="54" cy="26.5" r="2.6" fill="#F1829E" opacity="0.65"/>
+          <!-- Eye -->
+          <circle cx="55" cy="22.5" r="1.8" fill="#3B222C"/>
+          <circle cx="55.6" cy="21.9" r="0.65" fill="#FFFFFF"/>
+          <!-- Beak -->
+          <path d="M60.5 23c3.5.3 4.8 2.2 3.2 4.5-.8 1.1-2.5.4-3.3-1.1z" fill="#F3BE82"/>
+          <!-- Flapping wing -->
+          <path class="fp-wing" d="M26 28c6-16 20-20 22-7-4 6-14 10-22 7z" fill="#8CC4A4"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="flying-parrot flying-parrot--two">
+      <div class="fp-inner">
+        <svg viewBox="0 0 80 56" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <path d="M68 18c-1.8-2.3-5.2-1.2-5 1.7.2 2.4 3.4 4.2 5 5.4 1.6-1.2 4.8-3 5-5.4.2-2.9-3.2-4-5-1.7z" fill="#EA859F"/>
+          <path d="M22 33L4 40l4-9-3-5 18 4z" fill="#EE9AA0"/>
+          <ellipse cx="38" cy="30" rx="18" ry="12" fill="#F8B5AD"/>
+          <ellipse cx="42" cy="34" rx="11" ry="6.5" fill="#FFF7F0"/>
+          <circle cx="52" cy="24" r="9.5" fill="#F8B5AD"/>
+          <circle cx="54" cy="26.5" r="2.6" fill="#EE7694" opacity="0.6"/>
+          <circle cx="55" cy="22.5" r="1.8" fill="#3B222C"/>
+          <circle cx="55.6" cy="21.9" r="0.65" fill="#FFFFFF"/>
+          <path d="M60.5 23c3.5.3 4.8 2.2 3.2 4.5-.8 1.1-2.5.4-3.3-1.1z" fill="#F3BE82"/>
+          <path class="fp-wing" d="M26 28c6-16 20-20 22-7-4 6-14 10-22 7z" fill="#E88E96"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable SVG symbols for cute perched parrots & icons -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="heart-svg" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" />
+      </symbol>
+
+      <symbol id="sparkle-svg" viewBox="0 0 24 24">
+        <path d="M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Inline parrot templates cloned into DOM so eye-blink & wing-flutter animate in all browsers -->
+  <template id="tpl-parrot-peach">
+    <svg class="parrot-sprite" viewBox="0 0 100 94" aria-hidden="true" focusable="false">
+      <!-- Tail feathers -->
+      <path d="M35 66 L14 82 Q13 86 19 85 L39 74 Z" fill="#E38993" />
+      <path d="M34 62 L12 72 Q11 76 17 76 L37 69 Z" fill="#ECA0A6" />
+      <!-- Crest tufts -->
+      <path d="M49 23 Q44 10 39 16 Q42 20 46 25 Z" fill="#E88491" />
+      <path d="M55 21 Q53 8 47 13 Q49 18 52 24 Z" fill="#F29DA5" />
+      <!-- Little feet gripping card edge -->
+      <g stroke="#DD8C76" stroke-width="3.4" stroke-linecap="round">
+        <line x1="48" y1="80" x2="48" y2="90" />
+        <line x1="44" y1="90" x2="52" y2="90" />
+        <line x1="61" y1="80" x2="61" y2="90" />
+        <line x1="57" y1="90" x2="65" y2="90" />
+      </g>
+      <!-- Plump body -->
+      <path d="M36 58 C34 36, 46 20, 62 22 C76 24, 83 37, 81 55 C79 74, 67 84, 53 83 C41 82, 37 72, 36 58 Z" fill="#F7B3AA" />
+      <!-- Soft cream belly -->
+      <path d="M52 50 C63 49, 75 56, 75 68 C75 78, 66 83, 55 82 C48 81, 45 73, 46 64 C47 56, 48 51, 52 50 Z" fill="#FFF7F1" />
+      <!-- Cute wing -->
+      <g class="parrot-wing">
+        <path d="M36 52 C41 44, 55 46, 59 58 C61 65, 53 75, 42 74 C36 73, 33 61, 36 52 Z" fill="#EA9097" />
+        <path d="M40 56 C44 52, 51 54, 53 61" stroke="#F8C2C5" stroke-width="2.2" stroke-linecap="round" fill="none" />
+      </g>
+      <!-- Cute rosy cheek -->
+      <ellipse cx="64" cy="49" rx="5.5" ry="4" fill="#F27C9A" opacity="0.58" />
+      <!-- Glossy dark eye with twinkle -->
+      <g class="parrot-eye">
+        <circle cx="68" cy="41" r="4.3" fill="#3B222C" />
+        <circle cx="69.5" cy="39.4" r="1.5" fill="#FFFFFF" />
+        <circle cx="66.6" cy="42.4" r="0.7" fill="#FFFFFF" opacity="0.7" />
+      </g>
+      <!-- Cute curved honey beak -->
+      <path d="M77 41 C85 40.5, 90 45, 86 52 C84 55, 81 53, 79 49 L76 47 Z" fill="#F2BA7D" />
+      <path d="M77 47 C80 49, 82 51, 79 53 C77 53.5, 76 51, 76 48 Z" fill="#E39B62" />
+    </svg>
+  </template>
+
+  <template id="tpl-parrot-mint">
+    <svg class="parrot-sprite" viewBox="0 0 100 94" aria-hidden="true" focusable="false">
+      <!-- Tail feathers -->
+      <path d="M35 66 L14 82 Q13 86 19 85 L39 74 Z" fill="#82BA9B" />
+      <path d="M34 62 L12 72 Q11 76 17 76 L37 69 Z" fill="#99CCB0" />
+      <!-- Crest tufts -->
+      <path d="M49 23 Q44 10 39 16 Q42 20 46 25 Z" fill="#EA95A3" />
+      <path d="M55 21 Q53 8 47 13 Q49 18 52 24 Z" fill="#F4B2BC" />
+      <!-- Little feet gripping card edge -->
+      <g stroke="#DD8C76" stroke-width="3.4" stroke-linecap="round">
+        <line x1="48" y1="80" x2="48" y2="90" />
+        <line x1="44" y1="90" x2="52" y2="90" />
+        <line x1="61" y1="80" x2="61" y2="90" />
+        <line x1="57" y1="90" x2="65" y2="90" />
+      </g>
+      <!-- Plump body -->
+      <path d="M36 58 C34 36, 46 20, 62 22 C76 24, 83 37, 81 55 C79 74, 67 84, 53 83 C41 82, 37 72, 36 58 Z" fill="#A9D6BC" />
+      <!-- Rosy lovebird face mask -->
+      <path d="M49 29 C56 20, 74 22, 80 37 C83 45, 79 54, 70 55 C59 56, 51 50, 48 41 C46 35, 47 32, 49 29 Z" fill="#F7C2C7" />
+      <!-- Soft cream belly -->
+      <path d="M52 53 C63 52, 75 58, 75 68 C75 78, 66 83, 55 82 C48 81, 45 73, 46 64 C47 58, 48 54, 52 53 Z" fill="#FFF9F3" />
+      <!-- Cute wing -->
+      <g class="parrot-wing">
+        <path d="M36 52 C41 44, 55 46, 59 58 C61 65, 53 75, 42 74 C36 73, 33 61, 36 52 Z" fill="#82BC9C" />
+        <path d="M40 56 C44 52, 51 54, 53 61" stroke="#BFE4CE" stroke-width="2.2" stroke-linecap="round" fill="none" />
+      </g>
+      <!-- Cute rosy cheek -->
+      <ellipse cx="64" cy="49" rx="5.5" ry="4" fill="#F1809D" opacity="0.62" />
+      <!-- Glossy dark eye with twinkle -->
+      <g class="parrot-eye">
+        <circle cx="68" cy="41" r="4.3" fill="#3B222C" />
+        <circle cx="69.5" cy="39.4" r="1.5" fill="#FFFFFF" />
+        <circle cx="66.6" cy="42.4" r="0.7" fill="#FFFFFF" opacity="0.7" />
+      </g>
+      <!-- Cute curved honey beak -->
+      <path d="M77 41 C85 40.5, 90 45, 86 52 C84 55, 81 53, 79 49 L76 47 Z" fill="#F2BA7D" />
+      <path d="M77 47 C80 49, 82 51, 79 53 C77 53.5, 76 51, 76 48 Z" fill="#E39B62" />
+    </svg>
+  </template>
+
+  <main class="stage">
+    <!-- Opening Screen (Hero Section) -->
+    <section
+      id="hero-section"
+      class="card hero-card"
+      aria-labelledby="hero-title"
+    >
+      <!-- Cute perched parrot duo -->
+      <div class="parrot-perch">
+        <button type="button" class="parrot-btn parrot-btn--left" data-parrot-kind="peach" aria-label="Tap cute peach parrot for hearts">
+          <span class="parrot-bubble" aria-hidden="true">i'm sorry!</span>
+        </button>
+
+        <svg class="between-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <use href="#heart-svg" />
+        </svg>
+
+        <button type="button" class="parrot-btn parrot-btn--right" data-parrot-kind="mint" aria-label="Tap cute mint parrot for love">
+          <span class="parrot-bubble" aria-hidden="true">sending love!</span>
+        </button>
+      </div>
+
+      <div class="heart-badge" aria-hidden="true">
+        <svg class="heart-icon" viewBox="0 0 24 24" focusable="false">
+          <use href="#heart-svg" />
+        </svg>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">I'm Really Sorry</h1>
+      <p class="hero-subtitle">You mean a lot to me as a friend, and I messed up.</p>
+
+      <button
+        id="open-note-btn"
+        type="button"
+        class="btn btn-primary"
+      >
+        <span>Open My Note</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <use href="#heart-svg" />
+        </svg>
+      </button>
+
+      <p class="parrot-hint">psst — tap the little parrots for extra love</p>
+    </section>
+
+    <!-- Main Apology Section -->
+    <section
+      id="letter-section"
+      class="card letter-card"
+      aria-labelledby="letter-heading"
+      hidden
+    >
+      <!-- Cute perched parrot duo watching over the letter -->
+      <div class="parrot-perch">
+        <button type="button" class="parrot-btn parrot-btn--left" data-parrot-kind="peach" aria-label="Tap cute peach parrot for hearts">
+          <span class="parrot-bubble" aria-hidden="true">tweet! hugs!</span>
+        </button>
+
+        <svg class="between-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <use href="#heart-svg" />
+        </svg>
+
+        <button type="button" class="parrot-btn parrot-btn--right" data-parrot-kind="mint" aria-label="Tap cute mint parrot for love">
+          <span class="parrot-bubble" aria-hidden="true">you matter!</span>
+        </button>
+      </div>
+
+      <article class="letter-inner">
+        <div class="letter-top-accent reveal-item reveal-1" aria-hidden="true">
+          <span class="accent-line"></span>
+          <svg class="accent-sparkle" viewBox="0 0 24 24" focusable="false">
+            <use href="#sparkle-svg" />
+          </svg>
+          <svg class="accent-heart" viewBox="0 0 24 24" focusable="false">
+            <use href="#heart-svg" />
+          </svg>
+          <svg class="accent-sparkle accent-sparkle--delay" viewBox="0 0 24 24" focusable="false">
+            <use href="#sparkle-svg" />
+          </svg>
+          <span class="accent-line"></span>
+        </div>
+
+        <header class="letter-header reveal-item reveal-2">
+          <h2 id="letter-heading" class="letter-heading">A Sincere Note From Me</h2>
+          <p class="letter-eyebrow">No excuses, just honesty and care.</p>
+        </header>
+
+        <div class="letter-body">
+          <p class="letter-salutation reveal-item reveal-3">Hey friend,</p>
+
+          <p class="reveal-item reveal-3">
+            I've been sitting with what happened, and I'm genuinely sorry. I spoke without
+            stopping to think about how my words would land, and I hate knowing that I hurt
+            someone who has always been kind and important to me.
+          </p>
+
+          <p class="reveal-item reveal-4">
+            You deserve patience, warmth, and respect—especially from me. When I let my own
+            stress or frustration spill over, that isn't fair to you at all. I'm not writing
+            this to brush it off or make myself feel better; I'm writing it because you matter
+            to me, and I want to take real responsibility for messing up.
+          </p>
+
+          <p class="reveal-item reveal-5">
+            I truly value our friendship and all the little moments that come with it. Going
+            forward, I want to be more thoughtful with what I say, listen better when it counts,
+            and show up as the kind of friend you can feel safe and happy around.
+          </p>
+
+          <p class="letter-signoff reveal-item reveal-6">
+            With all my heart,
+            <strong>Your friend</strong>
+          </p>
+
+          <!-- Mandatory verbatim closing line -->
+          <p class="closing-note reveal-item reveal-7">you didnt deserve all this but its just my life is a big mess so plz bare with me and if i start to become toxic plz leave so that you dont get hurt i say it but i do not mean it</p>
+        </div>
+
+        <footer class="letter-footer reveal-item reveal-8">
+          <p class="footer-caption">There's no rush at all—just know I care about you.</p>
+
+          <div class="footer-actions">
+            <button
+              id="hug-btn"
+              type="button"
+              class="btn btn-hug"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <use href="#heart-svg" />
+              </svg>
+              <span>Sending you a hug</span>
+            </button>
+
+            <button
+              id="love-shower-btn"
+              type="button"
+              class="btn btn-soft"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <use href="#sparkle-svg" />
+              </svg>
+              <span>Shower of love</span>
+            </button>
+          </div>
+
+          <div class="footer-parrots-row" aria-hidden="true">
+            <span class="mini-parrot-slot" data-parrot-kind="peach" data-parrot-class="mini-parrot-badge"></span>
+            <span>two tiny lovebirds rooting for us</span>
+            <span class="mini-parrot-slot" data-parrot-kind="mint" data-parrot-class="mini-parrot-badge mini-parrot-badge--right"></span>
+          </div>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <!-- Warm toast confirmation -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <svg class="toast-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <use href="#heart-svg" />
+    </svg>
+    <span>Thank you for reading this</span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var canvas = document.getElementById("hearts-canvas");
+      var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+      var heroSection = document.getElementById("hero-section");
+      var letterSection = document.getElementById("letter-section");
+      var openNoteBtn = document.getElementById("open-note-btn");
+      var hugBtn = document.getElementById("hug-btn");
+      var loveShowerBtn = document.getElementById("love-shower-btn");
+      var toast = document.getElementById("toast");
+      var parrotButtons = document.querySelectorAll(".parrot-btn");
+
+      function mountParrots() {
+        var peachTpl = document.getElementById("tpl-parrot-peach");
+        var mintTpl = document.getElementById("tpl-parrot-mint");
+        var targets = document.querySelectorAll("[data-parrot-kind]");
+        for (var i = 0; i < targets.length; i++) {
+          var el = targets[i];
+          var kind = el.getAttribute("data-parrot-kind");
+          var tpl = kind === "mint" ? mintTpl : peachTpl;
+          if (!tpl || !tpl.content) {
+            continue;
+          }
+          var frag = tpl.content.cloneNode(true);
+          var customClass = el.getAttribute("data-parrot-class");
+          if (customClass) {
+            var svgNode = frag.querySelector("svg");
+            if (svgNode) {
+              svgNode.setAttribute("class", customClass);
+            }
+          }
+          el.appendChild(frag);
+        }
+      }
+
+      var prefersReducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var HEART_COLORS = [
+        "#eb98b0",
+        "#f2b3c3",
+        "#de809a",
+        "#f6b7a8",
+        "#d16d88",
+        "#f49db4"
+      ];
+
+      var PETAL_COLORS = [
+        "#fcd5df",
+        "#f9c1d1",
+        "#fde3da",
+        "#f4d2e0",
+        "#dff0e5"
+      ];
+
+      var SPARKLE_COLORS = [
+        "#f7d794",
+        "#fff1c9",
+        "#f5a9bc",
+        "#ffffff"
+      ];
+
+      var width = 0;
+      var height = 0;
+      var dpr = 1;
+      var ambientItems = [];
+      var dynamicItems = [];
+      var lastTimestamp = 0;
+      var rafId = null;
+      var toastTimer = null;
+      var isOpening = false;
+      var maxDynamicParticles = 220;
+
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function pick(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function drawHeart(context, x, y, size, rotation, color, alpha, outlineOnly) {
+        context.save();
+        context.translate(x, y);
+        context.rotate(rotation);
+        context.globalAlpha = Math.max(0, Math.min(1, alpha));
+
+        var s = size;
+        context.beginPath();
+        context.moveTo(0, s * 0.35);
+        context.bezierCurveTo(0, -s * 0.05, -s * 0.6, -s * 0.35, -s * 0.6, s * 0.05);
+        context.bezierCurveTo(-s * 0.6, s * 0.42, -s * 0.16, s * 0.72, 0, s * 0.92);
+        context.bezierCurveTo(s * 0.16, s * 0.72, s * 0.6, s * 0.42, s * 0.6, s * 0.05);
+        context.bezierCurveTo(s * 0.6, -s * 0.35, 0, -s * 0.05, 0, s * 0.35);
+        context.closePath();
+
+        if (outlineOnly) {
+          context.strokeStyle = color;
+          context.lineWidth = Math.max(1.2, s * 0.1);
+          context.stroke();
+        } else {
+          context.fillStyle = color;
+          context.fill();
+        }
+        context.restore();
+      }
+
+      function drawPetal(context, x, y, size, rotation, color, alpha) {
+        context.save();
+        context.translate(x, y);
+        context.rotate(rotation);
+        context.globalAlpha = Math.max(0, Math.min(1, alpha));
+        context.fillStyle = color;
+        context.beginPath();
+        context.ellipse(0, 0, size * 0.62, size * 0.34, 0, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+
+      function drawSparkle(context, x, y, size, rotation, color, alpha) {
+        context.save();
+        context.translate(x, y);
+        context.rotate(rotation);
+        context.globalAlpha = Math.max(0, Math.min(1, alpha));
+        context.fillStyle = color;
+        context.beginPath();
+        var outer = size * 0.55;
+        var inner = size * 0.18;
+        for (var i = 0; i < 8; i++) {
+          var r = i % 2 === 0 ? outer : inner;
+          var a = (i * Math.PI) / 4;
+          if (i === 0) {
+            context.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          } else {
+            context.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+        }
+        context.closePath();
+        context.fill();
+        context.restore();
+      }
+
+      function createAmbientItem(startAnywhere) {
+        var isSmallScreen = width < 640;
+        var roll = Math.random();
+        var kind = roll < 0.66 ? "heart" : roll < 0.86 ? "petal" : "sparkle";
+        var baseSize =
+          kind === "sparkle"
+            ? (isSmallScreen ? rand(7, 12) : rand(8, 15))
+            : (isSmallScreen ? rand(10, 17) : rand(11, 22));
+
+        return {
+          kind: kind,
+          outline: kind === "heart" && Math.random() < 0.22,
+          x: rand(0, Math.max(width, 320)),
+          y: startAnywhere
+            ? rand(0, Math.max(height, 480))
+            : (kind === "petal" ? -rand(20, 70) : height + rand(20, 90)),
+          size: baseSize,
+          speedY: kind === "petal" ? rand(16, 30) : rand(18, 40),
+          swayAmp: rand(14, 38),
+          swayFreq: rand(0.5, 1.35),
+          phase: rand(0, Math.PI * 2),
+          rotation: rand(-0.4, 0.4),
+          rotSpeed: kind === "petal" ? rand(-0.7, 0.7) : rand(-0.28, 0.28),
+          color:
+            kind === "heart"
+              ? pick(HEART_COLORS)
+              : kind === "petal"
+              ? pick(PETAL_COLORS)
+              : pick(SPARKLE_COLORS),
+          alpha: kind === "sparkle" ? rand(0.45, 0.8) : rand(0.22, 0.52)
+        };
+      }
+
+      function syncAmbientCount() {
+        var targetCount = width < 640 ? 18 : width < 1024 ? 26 : 34;
+        while (ambientItems.length < targetCount) {
+          ambientItems.push(createAmbientItem(true));
+        }
+        if (ambientItems.length > targetCount) {
+          ambientItems.length = targetCount;
+        }
+      }
+
+      function pushDynamic(item) {
+        if (dynamicItems.length >= maxDynamicParticles) {
+          dynamicItems.shift();
+        }
+        dynamicItems.push(item);
+      }
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) {
+          return;
+        }
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        syncAmbientCount();
+        if (prefersReducedMotion) {
+          renderStaticItems();
+        }
+      }
+
+      function renderStaticItems() {
+        if (!ctx) {
+          return;
+        }
+        ctx.clearRect(0, 0, width, height);
+        for (var i = 0; i < ambientItems.length; i++) {
+          var item = ambientItems[i];
+          if (item.kind === "heart") {
+            drawHeart(ctx, item.x, item.y, item.size, item.rotation, item.color, item.alpha * 0.75, item.outline);
+          } else if (item.kind === "petal") {
+            drawPetal(ctx, item.x, item.y, item.size, item.rotation, item.color, item.alpha * 0.7);
+          } else {
+            drawSparkle(ctx, item.x, item.y, item.size, item.rotation, item.color, item.alpha * 0.65);
+          }
+        }
+      }
+
+      function spawnLoveBurst(originX, originY, count) {
+        if (prefersReducedMotion || !ctx) {
+          return;
+        }
+        for (var i = 0; i < count; i++) {
+          var angle = rand(-Math.PI * 0.96, -Math.PI * 0.04);
+          var speed = rand(110, 290);
+          var roll = Math.random();
+          var kind = roll < 0.72 ? "heart" : roll < 0.88 ? "sparkle" : "petal";
+          pushDynamic({
+            kind: kind,
+            outline: kind === "heart" && Math.random() < 0.25,
+            x: originX + rand(-16, 16),
+            y: originY + rand(-10, 10),
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - rand(25, 70),
+            gravity: kind === "petal" ? rand(60, 110) : rand(115, 200),
+            drag: rand(0.965, 0.985),
+            swayAmp: kind === "petal" ? rand(14, 30) : 0,
+            swayFreq: rand(1.4, 2.6),
+            phase: rand(0, Math.PI * 2),
+            size: kind === "sparkle" ? rand(10, 18) : rand(12, 26),
+            rotation: rand(-0.6, 0.6),
+            rotSpeed: rand(-2.1, 2.1),
+            color:
+              kind === "heart"
+                ? pick(HEART_COLORS)
+                : kind === "sparkle"
+                ? pick(SPARKLE_COLORS)
+                : pick(PETAL_COLORS),
+            age: 0,
+            life: rand(1.4, 2.75),
+            baseAlpha: kind === "sparkle" ? rand(0.85, 1) : rand(0.72, 0.96),
+            isShower: false
+          });
+        }
+      }
+
+      function spawnShowerOfLove(originX, originY, intensity) {
+        if (prefersReducedMotion || !ctx) {
+          return;
+        }
+        var isBig = intensity === "big";
+        var count = width < 640 ? (isBig ? 52 : 34) : (isBig ? 76 : 48);
+
+        for (var i = 0; i < count; i++) {
+          var roll = Math.random();
+          var kind = roll < 0.6 ? "heart" : roll < 0.84 ? "petal" : "sparkle";
+          pushDynamic({
+            kind: kind,
+            outline: kind === "heart" && Math.random() < 0.2,
+            x: rand(12, Math.max(width - 12, 40)),
+            y: rand(-height * 0.55, -16),
+            vx: rand(-30, 30),
+            vy: kind === "petal" ? rand(65, 125) : rand(80, 165),
+            gravity: kind === "petal" ? rand(8, 22) : rand(14, 36),
+            drag: 0.996,
+            swayAmp: rand(22, 52),
+            swayFreq: rand(1.3, 2.8),
+            phase: rand(0, Math.PI * 2),
+            size: kind === "sparkle" ? rand(9, 17) : rand(12, 26),
+            rotation: rand(-0.45, 0.45),
+            rotSpeed: kind === "petal" ? rand(-1.9, 1.9) : rand(-1.2, 1.2),
+            color:
+              kind === "heart"
+                ? pick(HEART_COLORS)
+                : kind === "petal"
+                ? pick(PETAL_COLORS)
+                : pick(SPARKLE_COLORS),
+            age: 0,
+            life: rand(3.2, 5.8),
+            baseAlpha: kind === "sparkle" ? rand(0.75, 1) : rand(0.65, 0.95),
+            isShower: true
+          });
+        }
+
+        if (typeof originX === "number" && typeof originY === "number") {
+          spawnLoveBurst(originX, originY, isBig ? 24 : 16);
+        }
+      }
+
+      function cheerParrots(showBubbles) {
+        for (var i = 0; i < parrotButtons.length; i++) {
+          var btn = parrotButtons[i];
+          if (!btn.offsetParent) {
+            continue;
+          }
+          btn.classList.remove("is-hopping");
+          void btn.offsetWidth;
+          btn.classList.add("is-hopping");
+          if (showBubbles) {
+            showParrotBubble(btn);
+          }
+        }
+      }
+
+      function showParrotBubble(btn) {
+        if (!btn) {
+          return;
+        }
+        btn.classList.add("show-bubble");
+        if (btn._bubbleTimer) {
+          window.clearTimeout(btn._bubbleTimer);
+        }
+        btn._bubbleTimer = window.setTimeout(function () {
+          btn.classList.remove("show-bubble");
+          btn._bubbleTimer = null;
+        }, 1800);
+      }
+
+      function tick(timestamp) {
+        if (!ctx) {
+          return;
+        }
+        if (!lastTimestamp) {
+          lastTimestamp = timestamp;
+        }
+        var dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = timestamp;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Ambient floating hearts, petals, and sparkles
+        for (var i = 0; i < ambientItems.length; i++) {
+          var a = ambientItems[i];
+          a.phase += a.swayFreq * dt;
+          a.rotation += a.rotSpeed * dt;
+          if (a.kind === "petal") {
+            a.y += a.speedY * dt;
+          } else {
+            a.y -= a.speedY * dt;
+          }
+          var drawX = a.x + Math.sin(a.phase) * a.swayAmp;
+
+          var edgeFade = 1;
+          if (a.y < 110) {
+            edgeFade = Math.max(0, a.y / 110);
+          } else if (a.y > height - 60) {
+            edgeFade = Math.max(0, (height - a.y + 40) / 100);
+          }
+
+          var twinkleMod = a.kind === "sparkle" ? 0.55 + 0.45 * Math.sin(a.phase * 2.2) : 1;
+          var finalAlpha = a.alpha * edgeFade * twinkleMod;
+
+          if (a.kind === "heart") {
+            drawHeart(ctx, drawX, a.y, a.size, a.rotation, a.color, finalAlpha, a.outline);
+          } else if (a.kind === "petal") {
+            drawPetal(ctx, drawX, a.y, a.size, a.rotation, a.color, finalAlpha);
+          } else {
+            drawSparkle(ctx, drawX, a.y, a.size, a.rotation, a.color, finalAlpha);
+          }
+
+          if (a.kind === "petal" ? a.y > height + 45 : a.y < -45) {
+            ambientItems[i] = createAmbientItem(false);
+          }
+        }
+
+        // Dynamic burst and Shower of Love particles
+        var frameFactor = dt * 60;
+        for (var j = dynamicItems.length - 1; j >= 0; j--) {
+          var p = dynamicItems[j];
+          p.age += dt;
+          if (p.age >= p.life || p.y > height + 80) {
+            dynamicItems.splice(j, 1);
+            continue;
+          }
+
+          p.vy += p.gravity * dt;
+          var dragPow = Math.pow(p.drag, frameFactor);
+          p.vx *= dragPow;
+          p.vy *= dragPow;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rotation += p.rotSpeed * dt;
+
+          var progress = p.age / p.life;
+          var px = p.isShower || p.swayAmp
+            ? p.x + Math.sin(p.phase + p.age * p.swayFreq) * (p.swayAmp * 0.36)
+            : p.x;
+          var fadeIn = Math.min(1, p.age / 0.14);
+          var fadeOut = progress > 0.7 ? Math.max(0, 1 - (progress - 0.7) / 0.3) : 1;
+          var sparklePulse = p.kind === "sparkle" ? 0.65 + 0.35 * Math.sin(p.age * 10 + p.phase) : 1;
+          var pAlpha = p.baseAlpha * fadeIn * fadeOut * sparklePulse;
+
+          if (p.kind === "heart") {
+            drawHeart(ctx, px, p.y, p.size, p.rotation, p.color, pAlpha, p.outline);
+          } else if (p.kind === "petal") {
+            drawPetal(ctx, px, p.y, p.size, p.rotation, p.color, pAlpha);
+          } else {
+            drawSparkle(ctx, px, p.y, p.size, p.rotation, p.color, pAlpha);
+          }
+        }
+
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function startAnimation() {
+        if (prefersReducedMotion || !ctx || rafId !== null) {
+          return;
+        }
+        lastTimestamp = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function stopAnimation() {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function showToast() {
+        if (!toast) {
+          return;
+        }
+        toast.classList.add("is-shown");
+        if (toastTimer !== null) {
+          window.clearTimeout(toastTimer);
+        }
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("is-shown");
+          toastTimer = null;
+        }, 3600);
+      }
+
+      function revealLetter() {
+        if (isOpening || !heroSection || !letterSection) {
+          return;
+        }
+        isOpening = true;
+
+        var rect = openNoteBtn ? openNoteBtn.getBoundingClientRect() : null;
+        var originX = rect ? rect.left + rect.width / 2 : width / 2;
+        var originY = rect ? rect.top + rect.height / 2 : height / 2;
+
+        spawnLoveBurst(originX, originY, width < 640 ? 30 : 44);
+        spawnShowerOfLove(undefined, undefined, "gentle");
+        heroSection.classList.add("is-leaving");
+
+        var swapDelay = prefersReducedMotion ? 0 : 340;
+        window.setTimeout(function () {
+          heroSection.hidden = true;
+          letterSection.hidden = false;
+
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              letterSection.classList.add("is-visible");
+              cheerParrots(false);
+              window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+              var heading = document.getElementById("letter-heading");
+              if (heading) {
+                heading.setAttribute("tabindex", "-1");
+                heading.focus({ preventScroll: true });
+              }
+            });
+          });
+        }, swapDelay);
+      }
+
+      function handleHugClick() {
+        var rect = hugBtn ? hugBtn.getBoundingClientRect() : null;
+        var originX = rect ? rect.left + rect.width / 2 : width / 2;
+        var originY = rect ? rect.top + rect.height / 2 : height / 2;
+        spawnShowerOfLove(originX, originY, "gentle");
+        cheerParrots(true);
+        showToast();
+      }
+
+      function handleLoveShowerClick() {
+        var rect = loveShowerBtn ? loveShowerBtn.getBoundingClientRect() : null;
+        var originX = rect ? rect.left + rect.width / 2 : width / 2;
+        var originY = rect ? rect.top + rect.height / 2 : height / 2;
+        spawnShowerOfLove(originX, originY, "big");
+        cheerParrots(true);
+      }
+
+      for (var pIdx = 0; pIdx < parrotButtons.length; pIdx++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            var rect = btn.getBoundingClientRect();
+            var cx = rect.left + rect.width / 2;
+            var cy = rect.top + rect.height * 0.45;
+            btn.classList.remove("is-hopping");
+            void btn.offsetWidth;
+            btn.classList.add("is-hopping");
+            showParrotBubble(btn);
+            spawnLoveBurst(cx, cy, 14);
+          });
+        })(parrotButtons[pIdx]);
+      }
+
+      if (openNoteBtn) {
+        openNoteBtn.addEventListener("click", revealLetter);
+      }
+
+      if (hugBtn) {
+        hugBtn.addEventListener("click", handleHugClick);
+      }
+
+      if (loveShowerBtn) {
+        loveShowerBtn.addEventListener("click", handleLoveShowerClick);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stopAnimation();
+        } else {
+          startAnimation();
+        }
+      });
+
+      mountParrots();
+      resizeCanvas();
+      startAnimation();
+    })();
+  </script>
+</body>
+</html>
